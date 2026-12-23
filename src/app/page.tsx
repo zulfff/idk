@@ -1,12 +1,12 @@
-import Image from "next/image";
+import { Loop } from "@/components/loop";
 import { contact } from "@/data";
-import { SiteHeader, SiteFooter, LocalTime } from "@/components/site-chrome";
+import { SiteFooter, LocalTime } from "@/components/site-chrome";
 import { Section } from "@/components/sections";
 import { Icon } from "@/components/icons";
 
 function Sky() {
   return <div className="sky" aria-hidden="true">
-    <Image src="/assets/rooftop.webp" fill preload alt="" className="sky-image"/>
+    <Loop name="rooftop" hero/>
     <div className="sky-shade"/>
     <div className="stars">
       {Array.from({length: 42}, (_, i) => <i key={i} style={{
@@ -21,7 +21,6 @@ function Sky() {
 
 export default function Home() {
   return <>
-    <SiteHeader/>
     <main id="main">
       <section id="home" className="hero" aria-labelledby="hello">
         <Sky/>

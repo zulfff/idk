@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { sections } from "@/data";
+import { motion } from "motion/react";
+import { PlaybackButton, RouteLink } from "./movement";
 import { Sound } from "./ambience";
 import { Icon } from "./icons";
 
 function Brand() {
-  return <a className="brand" href="/" aria-label="Pelioro home">
+  return <RouteLink className="brand" href="/" aria-label="Pelioro home">
     <svg aria-hidden="true" viewBox="0 0 20 18" width="38" height="35" shapeRendering="crispEdges">
       <path fill="currentColor" d="M2 1h2v1h2v2h8V2h2V1h2v6h2v7h-2v2h-3v1H5v-1H2v-2H0V7h2z"/>
       <path fill="#292045" d="M4 4h1v2H4zm11 0h1v2h-1zM8 12h1v1h2v-1h1v2H8z"/>
@@ -15,7 +17,7 @@ function Brand() {
       <path fill="#fb86ae" d="M2 12h2v1H2zm14 0h2v1h-2z"/>
     </svg>
     <span>pelioro</span>
-  </a>;
+  </RouteLink>;
 }
 
 export function SiteHeader() {
@@ -41,16 +43,17 @@ export function SiteHeader() {
         menu.current?.focus();
       }
     }
-    update();
+    const frame = requestAnimationFrame(()=>{setOpen(false);update();});
     window.addEventListener("scroll", update, {passive: true});
     window.addEventListener("resize", update);
     window.addEventListener("keydown", closeOnEsc);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       window.removeEventListener("keydown", closeOnEsc);
     };
-  }, [onHome]);
+  }, [onHome,path]);
 
   return <>
     <a className="skip" href="#main">Skip to content</a>
@@ -61,15 +64,19 @@ export function SiteHeader() {
       <div className="wide bar-in">
         <Brand/>
         <div className="bar-buttons">
+          <PlaybackButton/>
           <Sound/>
           <button ref={menu} type="button" className="menu" aria-label={open ? "Close menu" : "Open menu"}
             aria-controls="nav" aria-expanded={open} onClick={() => setOpen(!open)}><span/><span/></button>
         </div>
-        <nav id="nav" className={open ? "expanded" : ""} aria-label="Main">
+        <nav data-lenis-prevent="" id="nav" className={open ? "expanded" : ""} aria-label="Main">
           {sections.map(label => {
             const id = label.toLowerCase();
-            return <a key={id} href={onHome ? "#" + id : id === "home" ? "/" : "/" + id}
-              aria-current={active === id ? "location" : undefined}>{label}</a>;
+            const current = (onHome ? active : path) === id;
+            const content = <>{current && <motion.i layoutId="nav-marker" className="nav-marker" aria-hidden="true"/>}{label}</>;
+            return onHome
+              ? <a key={id} href={"#" + id} aria-current={current ? "location" : undefined}>{content}</a>
+              : <RouteLink key={id} href={id === "home" ? "/" : "/" + id} aria-current={current ? "page" : undefined}>{content}</RouteLink>;
           })}
         </nav>
       </div>
@@ -93,6 +100,6 @@ export function SiteFooter() {
   const inWorld = usePathname().startsWith("/world");
   return <footer className="site-footer"><div className="wrap">
     <span>© {new Date().getFullYear()} Muhammad Arya Arjuna Habibullah</span>
-    <a className="text-link" href={inWorld ? "/" : "/world"}><Icon name="globe" size={17}/>{inWorld ? "Back to portfolio" : "Explore in 3D"}</a>
+    <RouteLink className="text-link" href={inWorld ? "/" : "/world"}><Icon name="globe" size={17}/>{inWorld ? "Back to portfolio" : "Explore in 3D"}</RouteLink>
   </div></footer>;
 }

@@ -1,9 +1,9 @@
-import Image from "next/image";
+import { ProjectCover } from "./project-cover";
 import { articles, contact, expertise, projects } from "@/data";
 import Archive from "./research";
 import Copy from "./copy";
 import { Icon } from "./icons";
-import { SiteHeader, SiteFooter } from "./site-chrome";
+import { SiteFooter } from "./site-chrome";
 
 function Work({ full }: { full: boolean }) {
   const H = full ? "h1" : "h2";
@@ -13,10 +13,8 @@ function Work({ full }: { full: boolean }) {
     </div>
     <div className="projects">
       {projects.map(project => <article key={project.name} className="project">
+        <ProjectCover name={project.cover} label={project.name}/>
         <a href={project.url} target="_blank" rel="noreferrer">
-          <div className="project-image">
-            <Image src={"/assets/" + project.cover + ".webp"} alt="" width={1024} height={512}/>
-          </div>
           <h3>{project.name} <Icon name={project.cover === "medtive" ? "globe" : "github"} size={21}/></h3>
           <p>{project.description}</p>
           <span className="tech mono">{project.tags.join(" · ")}</span>
@@ -80,7 +78,6 @@ export function Section({part,full=false}: {part:Part,full?:boolean}) {
 
 export function Standalone({part}: {part:Part}) {
   return <div className="subpage">
-    <SiteHeader/>
     <main id="main"><Section part={part} full/></main>
     <SiteFooter/>
   </div>;

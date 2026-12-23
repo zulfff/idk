@@ -1,5 +1,6 @@
 "use client";
 
+import { usePlaying } from "./movement";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
@@ -9,6 +10,7 @@ const WorldScene = dynamic(() => import("./world-scene"), {
 });
 
 export default function WorldLoader() {
+  const playing = usePlaying();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -20,5 +22,5 @@ export default function WorldLoader() {
     return () => motion.removeEventListener("change", update);
   }, []);
 
-  return ready ? <WorldScene/> : <div className="world-fallback"/>;
+  return playing && ready ? <WorldScene/> : <div className="world-fallback"/>;
 }

@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { RouteLink as Link } from "@/components/movement";
 import WorldLoader from "@/components/world-loader";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SiteFooter } from "@/components/site-chrome";
 
 const SECTIONS = [
   { id: "w0", label: "ORIGIN" },
@@ -19,7 +19,6 @@ export default function World() {
     <div className="world">
       <div className="world-canvas" aria-hidden="true"><WorldLoader /></div>
       <div className="world-inner">
-        <SiteHeader />
         <nav className="world-rail mono" aria-label="Section navigation">
           {SECTIONS.map((s, i) => (
             <a key={s.id} href={`#${s.id}`}><span aria-hidden="true">0{i}</span> {s.label}</a>

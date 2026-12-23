@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./transitions.css";
+import { Movement } from "@/components/movement";
+import { SiteHeader } from "@/components/site-chrome";
 
 const title = "Arya (Pelioro) — Independent Vulnerability Researcher";
 const description = "Published CVEs, systems projects and field notes from Muhammad Arya Arjuna Habibullah, a vulnerability researcher based in Indonesia.";
@@ -13,10 +17,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {themeColor: "#090a20", colorScheme: "dark"};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" data-scroll-behavior="smooth">
+  return <html lang="en">
     <head>
       <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/pixel.woff2" crossOrigin="anonymous"/>
     </head>
-    <body>{children}</body>
+    <body><Movement><SiteHeader/>{children}</Movement></body>
   </html>;
 }
