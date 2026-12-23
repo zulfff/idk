@@ -2,17 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["*.vercel.run"],
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  devIndicators: false,
+  images: { unoptimized: true },
+  ...(process.env.PORTFOLIO_STATIC === "1" ? { output: "export", trailingSlash: true } : {}),
 };
 
 export default nextConfig;
